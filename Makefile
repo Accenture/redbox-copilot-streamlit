@@ -9,7 +9,7 @@ reqs:
 
 ## Start the app
 up:
-	docker compose -p redbox-copilot-streamlit --profile frontend --profile backend-core up --build --detach
+	docker compose -p redbox-copilot-streamlit --profile frontend --profile backend-core up --build --detach 
 
 ## Stop the app
 down:

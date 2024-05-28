@@ -36,14 +36,18 @@ services:
     profiles:
       - backend-core
     build:
-      context: https://github.com/i-dot-ai/redbox-copilot.git
+      context: https://github.com/6point6/6point6_redbox-copilot_private.git
       dockerfile: ./core_api/Dockerfile
       args:
         - EMBEDDING_MODEL=${EMBEDDING_MODEL:-}
+        - GITHUB_USERNAME=${GITHUB_USERNAME}
+        - GITHUB_TOKEN=${GITHUB_TOKEN}
     ports:
       - 5002:5002
     environment:
       - PORT=5002
+      - GITHUB_USERNAME=${GITHUB_USERNAME}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
     env_file:
       - .env
     networks:
